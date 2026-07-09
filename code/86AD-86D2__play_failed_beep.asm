@@ -1,40 +1,46 @@
+; --- play_failed_beep --------------------------------------
+; @done
+; Plays the "failed"/death buzzer directly on the speaker,
+; toggling OUT ($FE) with hand-timed delay loops over a
+; descending pitch sweep.
+; Note: disables interrupts (DI) for accurate timing, EI on exit.
 play_failed_beep:
-  di
-  ld hl,$0180
+	di
+	ld hl,$0180
 
-play_failed_beep_0:
-  ld c,(hl)
-  and $7f
-  ld b,$08
+.sweep:
+	ld c,(hl)
+	and $7F
+	ld b,$08
 
-play_failed_beep_1:
-  xor a
-  out ($fe),a
+.pulse:
+	xor a
+	out (BORDER),a
 
-  ld e,c
-play_failed_beep_2:
-  dec e
-  jr nz,play_failed_beep_2
+	ld e,c
+.wait_low:
+	dec e
+	jr nz,.wait_low
 
-  ld a,$18
-  out ($fe),a
+	ld a,$18
+	out (BORDER),a
 
-  ld a,l
-  and $7f
-  ld e,a
-  xor a
-  sub e
-  sub c
-  ld e,a
+	ld a,l
+	and $7F
+	ld e,a
+	xor a
+	sub e
+	sub c
+	ld e,a
 
-play_failed_beep_3:
-  dec e
-  jr nz,play_failed_beep_3
-  djnz play_failed_beep_1
+.wait_high:
+	dec e
+	jr nz,.wait_high
+	djnz .pulse
 
-  dec l
-  jr nz,play_failed_beep_0
+	dec l
+	jr nz,.sweep
 
-  ei
+	ei
 
-  ret
+	ret

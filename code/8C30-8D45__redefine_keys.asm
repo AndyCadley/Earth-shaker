@@ -1,154 +1,164 @@
+; --- redefine_keys ----------------------------------------
+; @done
+; Runs the redefine-controls screen: colours the prompt rows,
+; then for each control (left/right/up/down/fire) prints the
+; label, waits for a keypress via scan_keyboard, echoes the
+; chosen key and patches its row-mask and bit-mask into the
+; movement-scanning code via self-modifying code, playing a
+; screech after each. Fades the screen back in at the end.
+; Out: SMC key masks patched throughout the movement handlers
+; Note: overwrites operands at is_left_pressed.key_mask/8771/is_*_pressed etc.
 redefine_keys:
-  call Lecdc
-  
-  ld b,$06
+	call fade_and_restore_keys
 
-redefine_keys_0:
-  ld c,$05				; start column
-  ld a,COLOR.GREEN + PAPER.BLACK + COLOR.BRIGHT
-  ld d,$13				; length
-  call colorize_string
+	ld b,$06
 
-  ld c,$19
-  ld d,$01
-  ld a,COLOR.YELLOW + PAPER.BLACK + COLOR.BRIGHT
-  call colorize_string
+.color_loop:
+	ld c,$05 ; start column
+	ld a,COLOR.GREEN + PAPER.BLACK + COLOR.BRIGHT
+	ld d,$13 ; length
+	call colorize_string
 
-  inc b
-  inc b
-  ld a,b
+	ld c,$19
+	ld d,$01
+	ld a,COLOR.YELLOW + PAPER.BLACK + COLOR.BRIGHT
+	call colorize_string
 
-  cp $10
-  jr nz,redefine_keys_0
+	inc b
+	inc b
+	ld a,b
 
-  ld bc,$0605
-  ld d,$13
-  ld hl,str_key_left
-  call print_string
+	cp $10
+	jr nz,.color_loop
 
-  call scan_keyboard
-  inc hl
+	ld bc,$0605
+	ld d,$13
+	ld hl,str_key_left
+	call print_string
 
-  ld bc,$0619
-  ld d,$01
-  push hl
-  call print_string
+	call scan_keyboard
+	inc hl
 
-  pop hl
-  dec hl
-  ld a,(hl)
-  ld (loc_83C9+1),a		; !!! set SMC
-  ld (loc_8771+1),a		; !!! set SMC
-  dec hl
-  ld a,(hl)
-  ld (is_left_pressed+1),a			; !!! set SMC
-  ld (is_2left_pressed+1),a			; !!! set SMC
-  call play_screech
+	ld bc,$0619
+	ld d,$01
+	push hl
+	call print_string
 
-	NOP_6
-
-  ld bc,$0805
-  ld d,$13
-  ld hl,str_key_right
-  call print_string
-
-  call scan_keyboard
-  inc hl
-
-  ld bc,$0819
-  ld d,$01
-  push hl
-  call print_string
-
-  pop hl
-  dec hl
-  ld a,(hl)
-  ld (loc_843D+1),a		; !!! set SMC
-  ld (loc_87C9+1),a		; !!! set SMC
-  dec hl
-  ld a,(hl)
-  ld (is_right_pressed+1),a			; !!! set SMC
-  ld (is_2right_pressed+1),a			; !!! set SMC
-  call play_screech
+	pop hl
+	dec hl
+	ld a,(hl)
+	ld (is_left_pressed.key_mask+1),a ; !!! set SMC
+	ld (is_2left_pressed.key_mask+1),a ; !!! set SMC
+	dec hl
+	ld a,(hl)
+	ld (is_left_pressed+1),a ; !!! set SMC
+	ld (is_2left_pressed+1),a ; !!! set SMC
+	call play_screech
 
 	NOP_6
 
-  ld bc,$0a05
-  ld d,$13
-  ld hl,str_key_up
-  call print_string
+	ld bc,$0805
+	ld d,$13
+	ld hl,str_key_right
+	call print_string
 
-  call scan_keyboard
-  inc hl
+	call scan_keyboard
+	inc hl
 
-  ld bc,$0a19
-  ld d,$01
-  push hl
-  call print_string
+	ld bc,$0819
+	ld d,$01
+	push hl
+	call print_string
 
-  pop hl
-  dec hl
-  ld a,(hl)
-  ld (loc_84B3+1),a		; !!! set SMC
-  ld (loc_8823+1),a		; !!! set SMC
-  dec hl
-  ld a,(hl)
-  ld (is_up_pressed+1),a			; !!! set SMC
-  ld (is_2up_pressed+1),a			; !!! set SMC
-  call play_screech
-
-	NOP_6
-
-  ld bc,$0c05
-  ld d,$13
-  ld hl,str_key_down
-  call print_string
-
-  call scan_keyboard
-  inc hl
-
-  ld bc,$0c19
-  ld d,$01
-  push hl
-  call print_string
-
-  pop hl
-  dec hl
-  ld a,(hl)
-  ld (loc_84FF+1),a		; !!! set SMC
-  ld (loc_884F+1),a		; !!! set SMC
-  dec hl
-  ld a,(hl)
-  ld (is_down_pressed+1),a			; !!! set SMC
-  ld (is_2down_pressed+1),a			; !!! set SMC
-  call play_screech
+	pop hl
+	dec hl
+	ld a,(hl)
+	ld (is_right_pressed.key_mask+1),a ; !!! set SMC
+	ld (is_2right_pressed.key_mask+1),a ; !!! set SMC
+	dec hl
+	ld a,(hl)
+	ld (is_right_pressed+1),a ; !!! set SMC
+	ld (is_2right_pressed+1),a ; !!! set SMC
+	call play_screech
 
 	NOP_6
 
-  ld bc,$0e05
-  ld d,$13
-  ld hl,str_key_fire
-  call print_string
+	ld bc,$0A05
+	ld d,$13
+	ld hl,str_key_up
+	call print_string
 
-  call scan_keyboard
-  inc hl
+	call scan_keyboard
+	inc hl
 
-  ld bc,$0e19
-  ld d,$01
-  push hl
-  call print_string
+	ld bc,$0A19
+	ld d,$01
+	push hl
+	call print_string
 
-  pop hl
-  dec hl
-  ld a,(hl)
-  ld (loc_875F+1),a		; !!! set SMC
-  dec hl
-  ld a,(hl)
-  ld (is_fire_pressed+1),a			; !!! set SMC
-  call play_screech
+	pop hl
+	dec hl
+	ld a,(hl)
+	ld (is_up_pressed.key_mask+1),a ; !!! set SMC
+	ld (is_2up_pressed.key_mask+1),a ; !!! set SMC
+	dec hl
+	ld a,(hl)
+	ld (is_up_pressed+1),a ; !!! set SMC
+	ld (is_2up_pressed+1),a ; !!! set SMC
+	call play_screech
 
 	NOP_6
 
-  call fade_attributes
+	ld bc,$0C05
+	ld d,$13
+	ld hl,str_key_down
+	call print_string
 
-  ret
+	call scan_keyboard
+	inc hl
+
+	ld bc,$0C19
+	ld d,$01
+	push hl
+	call print_string
+
+	pop hl
+	dec hl
+	ld a,(hl)
+	ld (is_down_pressed.key_mask+1),a ; !!! set SMC
+	ld (is_2down_pressed.key_mask+1),a ; !!! set SMC
+	dec hl
+	ld a,(hl)
+	ld (is_down_pressed+1),a ; !!! set SMC
+	ld (is_2down_pressed+1),a ; !!! set SMC
+	call play_screech
+
+	NOP_6
+
+	ld bc,$0E05
+	ld d,$13
+	ld hl,str_key_fire
+	call print_string
+
+	call scan_keyboard
+	inc hl
+
+	ld bc,$0E19
+	ld d,$01
+	push hl
+	call print_string
+
+	pop hl
+	dec hl
+	ld a,(hl)
+	ld (is_fire_pressed.key_mask+1),a ; !!! set SMC
+	dec hl
+	ld a,(hl)
+	ld (is_fire_pressed+1),a ; !!! set SMC
+	call play_screech
+
+	NOP_6
+
+	call fade_attributes
+
+	ret

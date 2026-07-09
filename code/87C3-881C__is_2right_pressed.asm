@@ -1,75 +1,83 @@
+; --- is_2right_pressed -------------------------------------
+; @done
+; Handles pressing the "right" key (P by default). Bails if the
+; key is up or the player is against the right screen edge.
+; Reads the level cell right of the player: earth ($06) is dug
+; out (set to $20) with a dig sound; a heavier object (>$06)
+; is pushed right; a boulder ($02) on empty ground is shifted.
+; In:  PLAYER_COORDS
+; Note: key mask is self-modifying (redefinable controls).
 is_2right_pressed:
-  ld a,KEYS_YUIOP	; !!! SMC
-  out ($ff),a
+	ld a,KEYS_YUIOP ; !!! SMC
+	out ($FF),a
 
-  in a,(PORT_KEY)
-loc_87C9:
-  and $01			; !!! SMC	key P
-  ret nz
+	in a,(PORT_KEY)
+.key_mask:
+	and $01 ; !!! SMC	key P
+	ret nz
 
-  ld hl,(PLAYER_COORDS)
-  inc hl
-  ld b,$15
-  ld de,$001e
+	ld hl,(PLAYER_COORDS)
+	inc hl
+	ld b,$15
+	ld de,$001E
 
-is_2right_pressed_0:
-  sbc hl,de
-  ret z
-  djnz is_2right_pressed_0
+.edge_loop:
+	sbc hl,de
+	ret z
+	djnz .edge_loop
 
-  ld hl,(PLAYER_COORDS)
-  ld de,$fda9
-  add hl,de
+	ld hl,(PLAYER_COORDS)
+	ld de,UNPACKED_LEVEL+$01
+	add hl,de
 
-  ld a,(hl)
-  cp $06
-  jr nz,is_2right_pressed_1
+	ld a,(hl)
+	cp OBJECT.EARTH
+	jr nz,.not_earth
 
-  ld (hl),$20
-  call Le7fe
+	ld (hl),OBJECT.NONE
+	call play_dig_sound
 
-  ret
+	ret
 
-is_2right_pressed_1:
-  cp $06
-  jr c,is_2right_pressed_2
+.not_earth:
+	cp OBJECT.EARTH
+	jr c,.push_boulder
 
-  push hl
-  call L964e
-  pop hl
+	push hl
+	call push_object_right
+	pop hl
 
-  nop
-  nop
+	NOP_2
 
-  ret
+	ret
 
-is_2right_pressed_2:
-  cp $02
-  ret nz
+.push_boulder:
+	cp OBJECT.BOULDER
+	ret nz
 
-  ld hl,(PLAYER_COORDS)
-  inc hl
-  inc hl
-  ld b,$15
-  ld de,$001e
+	ld hl,(PLAYER_COORDS)
+	inc hl
+	inc hl
+	ld b,$15
+	ld de,$001E
 
-is_2right_pressed_3:
-  sbc hl,de
-  ret z
-  djnz is_2right_pressed_3
+.boulder_edge:
+	sbc hl,de
+	ret z
+	djnz .boulder_edge
 
-  ld hl,(PLAYER_COORDS)
-  ld de,$fdaa
-  add hl,de
+	ld hl,(PLAYER_COORDS)
+	ld de,UNPACKED_LEVEL+$02
+	add hl,de
 
-  xor a
-  cp (hl)
-  ret nz
+	xor a
+	cp (hl)
+	ret nz
 
-  ld (hl),$02
-  dec hl
-  ld (hl),$20
+	ld (hl),OBJECT.BOULDER
+	dec hl
+	ld (hl),OBJECT.NONE
 
-  call L8228
+	call sfx_rumble
 
-  ret
+	ret

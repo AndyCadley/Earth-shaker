@@ -1,20 +1,20 @@
 HISCORES:
-  defb $00,$02,$00,$00,$00,$00
-  defm " M.BATTY "
+	DB $00,$02,$00,$00,$00,$00
+	DM " M.BATTY "
 
-  defb $00,$01,$06,$00,$00,$00
-  defm " M.BATTY "
+	DB $00,$01,$06,$00,$00,$00
+	DM " M.BATTY "
 
-  defb $00,$01,$02,$00,$00,$00
-  defm " M.BATTY "
+	DB $00,$01,$02,$00,$00,$00
+	DM " M.BATTY "
 
 SCORE_PREV:
-  defb $00,$00,$08,$00,$00,$00
-  defm " M.BATTY "
+	DB $00,$00,$08,$00,$00,$00
+	DM " M.BATTY "
 
 SCORE_LAST:
-  defb $00,$00,$04,$00,$00,$00
-  defm " M.BATTY "
+	DB $00,$00,$04,$00,$00,$00
+	DM " M.BATTY "
 
 str_emptystring:
-  defm "         "
+	DM "         "

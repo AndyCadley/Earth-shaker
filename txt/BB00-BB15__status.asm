@@ -1,6 +1,6 @@
 str_level:
-  defm "LEVEL"
+	DM "LEVEL"
 str_livesleft:
-  defm "LIVES LEFT:"
+	DM "LIVES LEFT:"
 str_score:
-  defm "SCORE:"
+	DM "SCORE:"

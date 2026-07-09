@@ -1,37 +1,44 @@
+; --- play_gravity ------------------------------------------
+; @done
+; Plays a falling/gravity sound effect: an outer loop sweeps
+; the pitch (C from $A0 downward in steps of 8) while an inner
+; loop drives BEEPER for the current period.
+; Out: tone emitted via the speaker (OUT to BEEPER)
+; Note: destroys A/BC/DE/HL.
 play_gravity:
-  ld c,$a0
+	ld c,$A0
 
-play_gravity_0:
-  ld a,c
-  add a,$3c
-  ld l,a
-  ld h,$00
-  ld de,$0002
+.pitch_loop:
+	ld a,c
+	add a,$3C
+	ld l,a
+	ld h,$00
+	ld de,$0002
 
-play_gravity_1:
-  push de
-  push hl
-  push bc
+.tone_loop:
+	push de
+	push hl
+	push bc
 
-  call BEEPER
+	call BEEPER
 
-  pop bc
-  pop hl
-  pop de
+	pop bc
+	pop hl
+	pop de
 
-  dec l
-  ld a,l
-  cp c
-  jr nz,play_gravity_1
+	dec l
+	ld a,l
+	cp c
+	jr nz,.tone_loop
 
-  dec c
-  dec c
-  dec c
-  dec c
-  dec c
-  dec c
-  dec c
-  dec c
-  jr nz,play_gravity_0
+	dec c
+	dec c
+	dec c
+	dec c
+	dec c
+	dec c
+	dec c
+	dec c
+	jr nz,.pitch_loop
 
-  ret
+	ret

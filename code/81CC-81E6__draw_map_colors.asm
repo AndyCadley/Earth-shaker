@@ -1,26 +1,33 @@
+; --- draw_map_colors ---------------------------------------
+; @done
+; Paints the level's attribute (colour) cells. Walks the same
+; 20-row x 30-column grid backwards from HL=UNPACKED_LEVEL+$257, using each
+; tile byte as an index into the colour table at MAP_TILE_COLORS and
+; calling color_map_cell to write the attributes.
+; In:  map data via HL, colour table at MAP_TILE_COLORS
+; Out: attribute file $5800 filled for the level
 draw_map_colors:
-	ld      hl, $FFFF
-	ld      b, $14
+	ld hl,UNPACKED_LEVEL+$257
+	ld b,$14
 
-loc_81D1:
-	ld      c, $1E
+.row_loop:
+	ld c,$1E
 
-loc_81D3:
-	ld      de, L_9A80
-	ld      a, (hl)
-	push    hl
-	add     a, e
-	ld      e, a
+.col_loop:
+	ld de,MAP_TILE_COLORS
+	ld a,(hl)
+	push hl
+	add a,e
+	ld e,a
 
-	call    sub_EAB3
+	call color_map_cell
 
-	nop
-	nop
-	pop     hl
-	dec     hl
-	dec     c
-	jr      nz, loc_81D3
+	NOP_2
+	pop hl
+	dec hl
+	dec c
+	jr nz,.col_loop
 
-	djnz    loc_81D1
+	djnz .row_loop
 
 	ret

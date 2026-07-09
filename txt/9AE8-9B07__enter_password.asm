@@ -1,4 +1,4 @@
 str_enter:
-  defm "ENTER"
+	DM "ENTER"
 str_enterpassword:
-  defm " PASSWORD (ENTER=LEVEL ONE)"
+	DM " PASSWORD (ENTER=LEVEL ONE)"

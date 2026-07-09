@@ -1,0 +1,20 @@
+# --- SjASMPlus build outputs ---
+/recompile/
+/earth.labels
+*.sym
+
+# --- Python tool caches (tools/*.py) ---
+__pycache__/
+*.pyc
+
+# --- Editor / OS cruft ---
+*.swp
+*~
+Thumbs.db
+.DS_Store
+
+# --- Claude Code local working dir (per-machine settings/session data) ---
+/.claude/
+
+# derived editing view of the menu picture (regenerate: tools/menu_pic/scr_tool.py pack)
+/data/mainmenu_pic.scr

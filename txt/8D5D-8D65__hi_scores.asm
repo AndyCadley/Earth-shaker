@@ -1,2 +1,2 @@
 str_hiscores:
-  defm "HI-SCORES"
+	DM "HI-SCORES"

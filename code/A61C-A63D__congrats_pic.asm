@@ -1,18 +1,24 @@
+; --- congrats_pic ------------------------------------------
+; @done
+; Draws the picture for the congratulations screen: fades the
+; attributes away, then blits the player sprite and two crystal
+; sprites at fixed cell positions via colored_sprite.
+; Out: player and two crystals drawn on screen
 congrats_pic:
-	call    fade_attributes
+	call fade_attributes
 
-	ld      hl, PLAYER1_COLORED
-	ld      (ADDR_PLAYER1), hl
-	ld      a, OBJECT.PLAYER1
-	ld      bc, $020F
-	call    colored_sprite
+	ld hl,PLAYER1_COLORED
+	ld (ADDR_PLAYER1),hl
+	ld a,OBJECT.PLAYER1
+	ld bc,$020F
+	call colored_sprite
 
-	ld      a, OBJECT.CRYSTAL
-	ld      bc, $0212
-	call    colored_sprite
+	ld a,OBJECT.CRYSTAL
+	ld bc,$0212
+	call colored_sprite
 
-	ld      bc, $020C
-	ld      a, OBJECT.CRYSTAL
-	call    colored_sprite
+	ld bc,$020C
+	ld a,OBJECT.CRYSTAL
+	call colored_sprite
 
 	ret

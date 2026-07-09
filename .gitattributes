@@ -1,0 +1,23 @@
+# Normalise line endings so a bulk edit (e.g. sed) can't churn the whole tree.
+# Text is stored LF in the repo; Windows working copies check out per core.autocrlf.
+* text=auto
+
+# Source — treat as text (LF in repo)
+*.asm   text
+*.py    text
+*.md    text
+*.sym   text
+*.labels text
+
+# Windows batch files want CRLF
+*.bat   text eol=crlf
+
+# Binary blobs — never convert or diff as text
+*.bin   binary
+*.sna   binary
+*.szx   binary
+*.z80   binary
+*.tap   binary
+*.tzx   binary
+*.png   binary
+*.mem   binary

@@ -1,10 +1,10 @@
 str_key_left:
-  defm "PRESS KEY FOR LEFT "
+	DM "PRESS KEY FOR LEFT "
 str_key_right:
-  defm "PRESS KEY FOR RIGHT"
+	DM "PRESS KEY FOR RIGHT"
 str_key_up:
-  defm "PRESS KEY FOR UP   "
+	DM "PRESS KEY FOR UP   "
 str_key_down:
-  defm "PRESS KEY FOR DOWN "
+	DM "PRESS KEY FOR DOWN "
 str_key_fire:
-  defm "PRESS KEY FOR FIRE "
+	DM "PRESS KEY FOR FIRE "

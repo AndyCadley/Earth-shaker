@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>earthmap</title></head>
+<body>
+<iframe id="fr" src="index.html" style="width:520px;height:400px;border:0"></iframe>
+<pre id="out">WAITING</pre>
+<script>
+const RANGES = [
+  {name:'r7600', lo:0x7600, hi:0x7EFF},
+  {name:'rED0C', lo:0xED0C, hi:0xEE23},
+  {name:'rEE49', lo:0xEE49, hi:0xF01F},
+  {name:'rF49E', lo:0xF49E, hi:0xFB6F},
+  // control ranges (must be live during play) to validate capture:
+  {name:'CTL_unpacked_FDA8', lo:0xFDA8, hi:0xFFFF},
+  {name:'CTL_levels_C000', lo:0xC000, hi:0xE73F},
+  {name:'CTL_mainspr_F020', lo:0xF020, hi:0xF0FF},
+  {name:'CTL_font_BD00', lo:0xBD00, hi:0xBFFF},
+];
+const fr = document.getElementById('fr');
+const out = document.getElementById('out');
+const params = new URLSearchParams(location.hash.slice(1));
+const files = (params.get('rzx')||'earth01.rzx').split(',');
+const CAP = parseInt(params.get('cap')||'2000',10);
+const WANT_PNG = params.get('png')==='1';
+function emit(o){ out.textContent = 'RESULT_START\n'+JSON.stringify(o)+'\nRESULT_END'; }
+
+fr.onload = async () => {
+ try {
+  const w = fr.contentWindow;
+  let s=null;
+  for(let i=0;i<600;i++){ s=w.spectrum; if(s&&s.memory) break; await new Promise(r=>setTimeout(r,50)); }
+  if(!s){ emit({error:'no spectrum after wait'}); return; }
+  s.stop();
+  const readers = {}; RANGES.forEach(r=>readers[r.name]={});
+  const origRead = s._memoryReadCallback;
+  s._memoryReadCallback = function(addr,val){
+    if(s.autoMap.enabled && s.autoMap.inExecution){
+      for(const r of RANGES){ if(addr>=r.lo&&addr<=r.hi){ const pc=s._currentInstrPC; readers[r.name][pc]=(readers[r.name][pc]||0)+1; break; } }
+    }
+    return origRead.call(this,addr,val);
+  };
+  s.setAutoMapEnabled(true);
+  s.clearAutoMap();
+  const perLevel=[]; let total=0;
+  for(const f of files){
+    let buf;
+    try { buf = await w.fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.arrayBuffer(); }); }
+    catch(e){ perLevel.push({file:f, err:'fetch '+e}); continue; }
+    try { await s.loadRZX(buf); } catch(e){ perLevel.push({file:f, err:'loadRZX '+e}); continue; }
+    let n=0;
+    while(s.rzxPlaying && n<CAP){ s.runFrame(); n++; }
+    total+=n; perLevel.push({file:f, frames:n, pc:'0x'+s.cpu.pc.toString(16), stillPlaying:s.rzxPlaying});
+  }
+  const am=s.autoMap;
+  function cr(map, lo, hi){ let c=0,first=null,last=null; for(const k of map.keys()){ const a=parseInt(k,10); if(a>=lo&&a<=hi){ c++; if(first===null||a<first)first=a; if(last===null||a>last)last=a; } } return {count:c, first:first===null?null:'0x'+first.toString(16), last:last===null?null:'0x'+last.toString(16)}; }
+  const res={files:perLevel, totalFrames:total, mapSizes:{exec:am.executed.size, read:am.read.size, written:am.written.size}};
+  res.ranges = RANGES.map(r=>({
+    name:r.name, range:'0x'+r.lo.toString(16)+'-0x'+r.hi.toString(16), size:r.hi-r.lo+1,
+    exec:cr(am.executed,r.lo,r.hi), read:cr(am.read,r.lo,r.hi), written:cr(am.written,r.lo,r.hi),
+    readerPCs:Object.entries(readers[r.name]).map(([pc,c])=>({pc:'0x'+(+pc).toString(16),count:c})).sort((a,b)=>b.count-a.count).slice(0,12)
+  }));
+  if(WANT_PNG){ try{ s.renderToScreen(); res.png=s.canvas.toDataURL('image/png'); }catch(e){ res.pngErr=String(e); } }
+  emit(res);
+ } catch(e){ emit({error:String(e), stack:e.stack}); }
+};
+</script></body></html>

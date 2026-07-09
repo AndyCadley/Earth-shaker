@@ -1,41 +1,50 @@
+; --- remove_waves ------------------------------------------
+; @done
+; When the monitor_hit flag is set, scans the 20x30 UNPACKED_LEVEL
+; grid and clears every WAVE and MONITOR object to space ($20),
+; awards the wave bonus, then clears the flag. Always ticks
+; gravity before returning.
+; In:  monitor_hit flag, UNPACKED_LEVEL grid
+; Out: waves/monitors removed; score updated; monitor_hit=0
+; Note: calls score_from_waves and gravity_tick.
 remove_waves:
-  ld a,(L_7FFC)
-  or a
-  jr z,remove_waves_4
+	ld a,(monitor_hit)
+	or a
+	jr z,.tick_gravity
 
-  ld hl,UNPACKED_LEVEL
-  ld b, 20
+	ld hl,UNPACKED_LEVEL
+	ld b,20
 
-loop_remove_rows:
-  push bc
+.rows:
+	push bc
 
-  ld b, 30
+	ld b,30
 
-loop_remove_cols:
-  ld a,(hl)
-  cp OBJECT.WAVE
-  jr nz,check_monitor
+.cols:
+	ld a,(hl)
+	cp OBJECT.WAVE
+	jr nz,.check_mon
 
-  ld (hl),$20
-check_monitor:
-  ld a,(hl)
-  cp OBJECT.MONITOR
-  jr nz,loop_remove
+	ld (hl),$20
+.check_mon:
+	ld a,(hl)
+	cp OBJECT.MONITOR
+	jr nz,.next
 
-  ld (hl),$20
-loop_remove:
-  inc hl
-  djnz loop_remove_cols
+	ld (hl),$20
+.next:
+	inc hl
+	djnz .cols
 
-  pop bc
-  djnz loop_remove_rows
+	pop bc
+	djnz .rows
 
-  call score_from_waves
+	call score_from_waves
 
-  xor a
-  ld (L_7FFC),a
+	xor a
+	ld (monitor_hit),a
 
-remove_waves_4:
-  call La7cd
+.tick_gravity:
+	call gravity_tick
 
-  ret
+	ret

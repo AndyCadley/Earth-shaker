@@ -1,61 +1,69 @@
+; --- play_falling_beep ------------------------------------
+; @done
+; Beeper sound effect: sweeps a falling/descending tone by
+; toggling the speaker bit ($18) on OUT ($FE) with a pitch
+; derived from a table walk (HL). Interrupts are disabled
+; during playback and re-enabled on exit.
+; Out: sound played via port $FE (border/speaker)
+; Note: contains an SMC-tuned duration byte (ld d,$02)
 play_falling_beep:
-  di
-  ld hl,$0140
+	di
+	ld hl,$0140
 
-  xor a
-  out ($fe),a
-Le740_0:
-  ld bc,$1001
-LE74A:
-  ld d,$02			; !!! SMC
-Le740_1:
-  ld a,(hl)
-  and $3f
-  cp d
-  jr c,Le740_2
+	xor a
+	out (BORDER),a
+.loop:
+	ld bc,$1001
+pitch_smc:
+	ld d,$02 ; !!! SMC
+.sample:
+	ld a,(hl)
+	and $3F
+	cp d
+	jr c,.dur_ok
 
-  or $07
-Le740_2:
-  sub d
-  ld e,a
+	or $07
+.dur_ok:
+	sub d
+	ld e,a
 
-Le740_3:
-  dec e
-  jr nz,Le740_4
+.hi_wait:
+	dec e
+	jr nz,.hi_count
 
-  ld a,$18
-  out ($fe),a
-  jr Le740_5
+	ld a,$18
+	out (BORDER),a
+	jr .lo_start
 
-Le740_4:
-  djnz Le740_3
-  dec c
-  jr nz,Le740_3
-  jr Le740_8
+.hi_count:
+	djnz .hi_wait
+	dec c
+	jr nz,.hi_wait
+	jr .next
 
-Le740_5:
-  ld e,d
-Le740_6:
-  dec e
-  jr nz,Le740_7
+.lo_start:
+	ld e,d
+.lo_wait:
+	dec e
+	jr nz,.lo_count
 
-  xor a
-  out ($fe),a
-  jr Le740_1
+	xor a
+	out (BORDER),a
+	jr .sample
 
-Le740_7:
-  djnz Le740_6
+.lo_count:
+	djnz .lo_wait
 
-  dec c
-  jr nz,Le740_6
+	dec c
+	jr nz,.lo_wait
 
-Le740_8:
-  dec l
-  jr nz,Le740_0
+.next:
+	dec l
+	jr nz,play_falling_beep.loop
 
-  dec h
-  jr nz,Le740_0
+	dec h
+	jr nz,play_falling_beep.loop
 
-  ei
+	ei
 
-  ret
+	ret

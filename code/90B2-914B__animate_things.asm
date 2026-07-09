@@ -1,121 +1,133 @@
+; --- animate_things ---------------------------------------
+; @done
+; Advances the animation-frame pointers for all animated
+; objects (fire, potion, bubble, wave, gravity, teleport,
+; extra-time). For each it starts from the object's base
+; colour table and steps forward N frames of $24 bytes,
+; where N is COUNTER_4 (most objects), COUNTER_8 (wave) or
+; COUNTER_12 (teleport), storing the result in ADDR_*.
+; Also advances COUNTER_8 (mod 8) and COUNTER_12 (mod 12).
+; In:  COUNTER_4/COUNTER_8/COUNTER_12
+; Out: ADDR_FIRE/POTION/BUBBLE/WAVE/GRAVITY/TELEPORT/EXTRATIME
+; Note: HL/DE/BC preserved; also calls L9dfc (sprite area)
 animate_things:
-  push hl
-  push de
-  push bc
+	push hl
+	push de
+	push bc
 
-  call L9dfc		; sprite area
+	call L9dfc ; sprite area
 
 	NOP_8
 
-  ld de,$0024
+	ld de,$0024
 
-  ld hl,FIRE_COLORED
-  ld a,(COUNTER_4)
-  or a
-  jr z,animate_things_1
+	ld hl,FIRE_COLORED
+	ld a,(COUNTER_4)
+	or a
+	jr z,.fire_done
 
-  ld b,a
-animate_things_0:
-  add hl,de
-  djnz animate_things_0
+	ld b,a
+.fire_loop:
+	add hl,de
+	djnz .fire_loop
 
-animate_things_1:
-  ld (ADDR_FIRE),hl
+.fire_done:
+	ld (ADDR_FIRE),hl
 
-  ld hl,POTION_COLORED
-  ld a,(COUNTER_4)
-  or a
-  jr z,animate_things_3
+	ld hl,POTION_COLORED
+	ld a,(COUNTER_4)
+	or a
+	jr z,.potion_done
 
-  ld b,a
-animate_things_2:
-  add hl,de
-  djnz animate_things_2
+	ld b,a
+.potion_loop:
+	add hl,de
+	djnz .potion_loop
 
-animate_things_3:
-  ld (ADDR_POTION),hl
+.potion_done:
+	ld (ADDR_POTION),hl
 
-  ld hl,BUBBLE_COLORED
-  ld a,(COUNTER_4)
-  or a
-  jr z,animate_things_5
+	ld hl,BUBBLE_COLORED
+	ld a,(COUNTER_4)
+	or a
+	jr z,.bubble_done
 
-  ld b,a
-animate_things_4:
-  add hl,de
-  djnz animate_things_4
+	ld b,a
+.bubble_loop:
+	add hl,de
+	djnz .bubble_loop
 
-animate_things_5:
-  ld (ADDR_BUBBLE),hl
+.bubble_done:
+	ld (ADDR_BUBBLE),hl
 
-  ld a,(COUNTER_8)
-  inc a
-  and $07
-  ld (COUNTER_8),a
+	ld a,(COUNTER_8)
+	inc a
+	and $07
+	ld (COUNTER_8),a
 
-  ld hl,WAVE1_COLORED
-  ld a,(COUNTER_8)
-  or a
-  jr z,animate_things_7
+	ld hl,WAVE1_COLORED
+	ld a,(COUNTER_8)
+	or a
+	jr z,.wave_done
 
-  ld b,a
-animate_things_6:
-  add hl,de
-  djnz animate_things_6
+	ld b,a
+.wave_loop:
+	add hl,de
+	djnz .wave_loop
 
-animate_things_7:
-  ld (ADDR_WAVE),hl
+.wave_done:
+	ld (ADDR_WAVE),hl
 
-  ld hl,GRAVITY_COLORED
-  ld a,(COUNTER_4)
-  or a
-  jr z,animate_things_9
+	ld hl,GRAVITY_COLORED
+	ld a,(COUNTER_4)
+	or a
+	jr z,.gravity_done
 
-  ld b,a
-animate_things_8:
-  add hl,de
-  djnz animate_things_8
+	ld b,a
+.gravity_loop:
+	add hl,de
+	djnz .gravity_loop
 
-animate_things_9:
-  ld (ADDR_GRAVITY),hl
+.gravity_done:
+	ld (ADDR_GRAVITY),hl
 
-  ld a,(COUNTER_12)
-  inc a
-  cp $0c
-  jr nz,animate_things_10
+	ld a,(COUNTER_12)
+	inc a
+	cp $0C
+	jr nz,.c12_store
 
-  xor a
-animate_things_10:
-  ld (COUNTER_12),a
+	xor a
+.c12_store:
+	ld (COUNTER_12),a
 
-  ld hl,TELEPORT1_COLORED
-  ld a,(COUNTER_12)
-  or a
-  jr z,animate_things_12
+	ld hl,TELEPORT1_COLORED
+	ld a,(COUNTER_12)
+	or a
+	jr z,.teleport_done
 
-  ld b,a
-animate_things_11:
-  add hl,de
-  djnz animate_things_11
+	ld b,a
+.teleport_loop:
+	add hl,de
+	djnz .teleport_loop
 
-animate_things_12:
-  ld (ADDR_TELEPORT),hl
+.teleport_done:
+	ld (ADDR_TELEPORT),hl
 
-  ld hl,EXTRATIME_COLORED
-  ld a,(COUNTER_4)
-  or a
-  jr z,animate_things_14
+	ld hl,EXTRATIME_COLORED
+	ld a,(COUNTER_4)
+	or a
+	jr z,.extratime_done
 
-  ld b,a
-animate_things_13:
-  add hl,de
-  djnz animate_things_13
+	ld b,a
+.extratime_loop:
+	add hl,de
+	djnz .extratime_loop
 
-animate_things_14:
-  ld (ADDR_EXTRATIME),hl
+.extratime_done:
+	ld (ADDR_EXTRATIME),hl
 
-  pop bc
-  pop de
-  pop hl
+	pop bc
+	pop de
+	pop hl
 
-  ret
+	ret

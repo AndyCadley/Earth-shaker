@@ -1,26 +1,33 @@
+; --- draw_map_picture --------------------------------------
+; @done
+; Renders the level tile graphics to the screen. Walks a
+; 20-row x 30-column grid backwards from HL=UNPACKED_LEVEL+$257, reading a
+; tile byte per cell and calling draw_map_cell to blit it.
+; In:  UNPACKED_LEVEL/map data addressed via HL
+; Out: tile bitmaps drawn to the display file
 draw_map_picture:
-	ld      hl, $FFFF
-	ld      b, $14		; 20 rows
+	ld hl,UNPACKED_LEVEL+$257
+	ld b,$14 ; 20 rows
 
-loc_805E:
-	ld      c, $1E		; ld e, $16
-	ld      d, $9A		; sbc a,d
-	ld      a, (hl)
+.row_loop:
+	ld c,$1E ; ld e, $16
+	ld d,$9A ; sbc a,d
+	ld a,(hl)
 	rlca
 	rlca
 	rlca
-	ld      e, a
+	ld e,a
 
-	push    hl
-	push    bc
-	call    sub_E9AE
-	pop     bc
-	pop     hl
+	push hl
+	push bc
+	call draw_map_cell
+	pop bc
+	pop hl
 
-	dec     hl
-	dec     c
-	jr      nz, loc_805E+1
+	dec hl
+	dec c
+	jr nz,.row_loop+1
 
-	djnz    loc_805E
+	djnz .row_loop
 
 	ret

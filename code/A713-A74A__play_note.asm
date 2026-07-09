@@ -1,63 +1,72 @@
+; --- play_note ---------------------------------------------
+; @done
+; Software tone generator: with interrupts off, runs $40 pitch
+; cycles (HL=$0140) reading duration bytes and toggling the speaker
+; via OUT ($FE) to sound one note. The two inner rotate loop counts
+; ($05 at .smc_hi, $01 at .smc_lo) are self-modified by the caller to
+; select the timbre/pitch.
+; Out: note played on the beeper; interrupts re-enabled on exit
+; Note: self-modifying code targets (.smc_hi+1, .smc_lo+1)
 play_note:
-  di
-  ld hl,$0140
+	di
+	ld hl,$0140
 
-play_note_0:
-  ld c,(hl)
-  ld e,c
-  ld d,$80
+.pitch_loop:
+	ld c,(hl)
+	ld e,c
+	ld d,$80
 
-play_note_1:
-  dec e
-  jr nz,play_note_3
+.hi_phase:
+	dec e
+	jr nz,.hi_next
 
-  ld a,c
+	ld a,c
 
-L_A71F:
-  ld b,$05		; !!! SMC
+.smc_hi:
+	ld b,$05 ; !!! SMC
 
-play_note_2:
-  rrca
-  and $7f
-  djnz play_note_2
+.rotate_hi:
+	rrca
+	and $7F
+	djnz .rotate_hi
 
-  ld e,a
-  ld a,$18
-  out ($fe),a
-  jr play_note_4
+	ld e,a
+	ld a,$18
+	out (BORDER),a
+	jr .lo_phase
 
-play_note_3:
-  dec d
-  jr nz,play_note_1
-  jr play_note_7
+.hi_next:
+	dec d
+	jr nz,.hi_phase
+	jr .pitch_next
 
-play_note_4:
-  dec e
-  jr nz,play_note_6
+.lo_phase:
+	dec e
+	jr nz,.lo_next
 
-  ld a,c
+	ld a,c
 
-L_A736:
-  ld b,$01		; !!! SMC
+.smc_lo:
+	ld b,$01 ; !!! SMC
 
-play_note_5:
-  rrca
-  and $7f
-  djnz play_note_5
+.rotate_lo:
+	rrca
+	and $7F
+	djnz .rotate_lo
 
-  ld e,a
-  xor a
-  out ($fe),a
-  jr play_note_1
+	ld e,a
+	xor a
+	out (BORDER),a
+	jr .hi_phase
 
-play_note_6:
-  dec d
-  jr nz,play_note_4
+.lo_next:
+	dec d
+	jr nz,.lo_phase
 
-play_note_7:
-  dec l
-  jr nz,play_note_0
+.pitch_next:
+	dec l
+	jr nz,.pitch_loop
 
-  ei
+	ei
 
-  ret
+	ret

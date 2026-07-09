@@ -1,38 +1,44 @@
+; --- is_2down_pressed --------------------------------------
+; @done
+; Handles pressing the "down" key (A by default). Bails if the
+; key is up or the player is on the bottom row. Reads the level
+; cell below the player: earth ($06) is dug out (set to $20)
+; with a dig sound; a heavier object (>=$06) is pushed down.
+; In:  PLAYER_COORDS
 is_2down_pressed:
-  ld a,KEYS_GFDSA
-  out ($ff),a
+	ld a,KEYS_GFDSA
+	out ($FF),a
 
-  in a,(PORT_KEY)
-loc_884F:
-  and $01		; key A
-  ret nz
+	in a,(PORT_KEY)
+.key_mask:
+	and $01 ; key A
+	ret nz
 
-  ld hl,(PLAYER_COORDS)
-  ld de,$023a
-  sbc hl,de
-  ret nc
+	ld hl,(PLAYER_COORDS)
+	ld de,$023A
+	sbc hl,de
+	ret nc
 
-  ld de,$fdc6
-  ld hl,(PLAYER_COORDS)
-  add hl,de
+	ld de,UNPACKED_LEVEL+$1E
+	ld hl,(PLAYER_COORDS)
+	add hl,de
 
-  ld a,(hl)
-  cp $06
-  jr nz,is_2down_pressed_0
+	ld a,(hl)
+	cp OBJECT.EARTH
+	jr nz,.not_earth
 
-  ld (hl),$20
-  call Le7fe
+	ld (hl),OBJECT.NONE
+	call play_dig_sound
 
-  ret
-is_2down_pressed_0:
-  cp $06
-  ret c
+	ret
+.not_earth:
+	cp OBJECT.EARTH
+	ret c
 
-  push hl
-  call L96a8
-  pop hl
+	push hl
+	call push_object_down
+	pop hl
 
-  nop
-  nop
+	NOP_2
 
-  ret
+	ret

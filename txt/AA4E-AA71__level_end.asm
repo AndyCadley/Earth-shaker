@@ -1,6 +1,6 @@
 aGameOver:
-  defm "GAME OVER"
+	DM "GAME OVER"
 aYouScored:
-  defm "YOU SCORED"
+	DM "YOU SCORED"
 aAndReachedLeve:
-  defm "AND REACHED LEVEL"
+	DM "AND REACHED LEVEL"
