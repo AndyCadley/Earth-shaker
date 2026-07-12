@@ -1,4 +1,4 @@
-﻿; --- MAP_SPRITES - 8x8 glyphs -----------------------------
+; --- MAP_SPRITES - 8x8 glyphs -----------------------------
 ; 15 8x8 map/intro-view object icons. Graphics data (was
 ; mis-split into DM). Picture shown as block art (0=░ 1=█).
 MAP_SPRITES:

@@ -92,3 +92,16 @@ ret
 asic_unlock_sequence defb #ff,#00,#ff,#77,#b3,#51,#a8,#d4,#62,#39,#9c,#46,#2b,#15,#8a,#cd,#ee
 zx_palette defb #00,#00,#07,#00,#70,#00,#77,#00,#00,#07,#07,#07,#70,#07,#77,#07
 defb #55,#55,#0f,#00,#f0,#00,#ff,#00,#00,#0f,#0f,#0f,#f0,#0f,#ff,#0f
+
+BANK 1
+
+STARTBLOCK EQU $6D42
+
+INIT_LIVES EQU 5
+ADDITIONAL_TIME EQU $20
+TIME_SPEED EQU $40
+
+
+
+	org STARTBLOCK
+	include "earth_rzx.asm"

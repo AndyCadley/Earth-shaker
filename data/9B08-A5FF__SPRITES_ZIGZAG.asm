@@ -1,4 +1,4 @@
-﻿; --- sprites_zigzag - coloured sprite bank ------------------
+; --- sprites_zigzag - coloured sprite bank ------------------
 ; 78 sprites, 36 bytes each: 4 attribute cells (TL,TR,BR,BL)
 ; then 32 bitmap bytes for a 16x16 image, stored in the zigzag
 ; order colored_sprite blits (row pairs, L-R-R-L). The 16x16

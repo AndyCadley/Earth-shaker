@@ -1,4 +1,4 @@
-﻿; --- MAIN_SPRITES - 8x8 glyphs ----------------------------
+; --- MAIN_SPRITES - 8x8 glyphs ----------------------------
 ; 28 8x8 monochrome glyphs. NOTE: no code references $F020 -
 ; retained as data. Picture shown as block art (0=░ 1=█).
 MAIN_SPRITES:
