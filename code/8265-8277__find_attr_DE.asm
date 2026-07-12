@@ -11,7 +11,7 @@ find_attr_de:
 	sra a
 	sra a
 	sra a
-	add a,high ATTRIB
+	add a,hi(ATTRIB)
 	ld d,a
 	ld a,b
 	and $07

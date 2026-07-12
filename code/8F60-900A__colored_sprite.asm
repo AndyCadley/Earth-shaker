@@ -60,10 +60,10 @@ colored_sprite:
 	rlca
 	rlca
 	rlca
-	or high SCREEN
+	or hi(SCREEN)
 	ld d,a ; screen address
 
-	DUP 3
+	REPEAT 3
 		COPY_AND_RIGHT
 		COPY_AND_DOWN
 		COPY_AND_LEFT
@@ -71,7 +71,7 @@ colored_sprite:
 		COPY_MEM
 		inc hl
 		inc d
-	EDUP
+	REND
 
 	COPY_AND_RIGHT
 	COPY_AND_DOWN
@@ -85,7 +85,7 @@ colored_sprite:
 	ld d,a
 	set 5,e
 
-	DUP 3
+	REPEAT 3
 		COPY_AND_RIGHT
 		COPY_AND_DOWN
 		COPY_AND_LEFT
@@ -93,7 +93,7 @@ colored_sprite:
 		COPY_MEM
 		inc hl
 		inc d
-	EDUP
+	REND
 
 	COPY_AND_RIGHT
 	COPY_AND_DOWN

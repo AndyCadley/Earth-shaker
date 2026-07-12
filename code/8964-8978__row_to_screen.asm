@@ -17,7 +17,7 @@ row_to_screen:
 	rrca
 	rrca
 	rrca
-	or high SCREEN ; screen base ($40xx)
+	or hi(SCREEN) ; screen base ($40xx)
 	ld h,a
 
 	ld a,c

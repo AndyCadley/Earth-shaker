@@ -10,7 +10,7 @@
 show_spritecell:
 	ld a,b
 	and $F8
-	add a,high SCREEN
+	add a,hi(SCREEN)
 	ld h,a
 	ld a,b
 	and $07

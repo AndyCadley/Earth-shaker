@@ -9,6 +9,6 @@ find_spritedata:
 	and $1F
 	rlca
 	ld e,a
-	ld d,high COLORED_SPRITES ;$80
+	ld d,hi(COLORED_SPRITES) ;$80
 
 	ret
