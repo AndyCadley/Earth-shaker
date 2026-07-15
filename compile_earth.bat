@@ -3,7 +3,7 @@
 del recompile\earthshaker.cpr
 del earth.labels
 
-set ASM=c:\rasm\rasm_x64.exe
+set ASM=c:\rasm\rasm_w64.exe
 set BASE=.
 
 cls

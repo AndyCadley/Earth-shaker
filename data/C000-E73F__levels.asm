@@ -1,3 +1,6 @@
+BANK 3
+org #c000
+
 LEVELS_DATA:
 	; two near cells are packed into one byte by nibbles
 	; RL, where lower nibble is left cell, while upper nibble is right cell

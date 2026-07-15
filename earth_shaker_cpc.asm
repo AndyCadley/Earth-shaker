@@ -12,19 +12,23 @@ macro RMR2 asic_enable, lower_rom_number, bank_number
     out (c),c
 endm
 
+macro UPPER_ROM cart_rom
+    ld bc, #df00 | 128 | {cart_rom}
+    out (c),c
+endm
+
+di
+
+; set up interrupt mode
+im 1
+ld sp,#C000
+
 init_sequence
 
 call reset_cpc
+call copy_from_ROM
 
-ld hl,#c000
-ld de,#c001
-ld bc,#3fff
-ld a, %1100011
-ld (hl),a
-ldir
-
-.loop
-jp .loop
+jp GAME_START
 
 ALIGN #38
 
@@ -32,11 +36,29 @@ interrupt_handler
 ei
 ret
 
-reset_cpc
+copy_from_ROM
 
-; set up interrupt mode
-im 1
-ld sp,#c000
+RMR 1,1,0
+UPPER_ROM 1
+ld hl,#c000
+ld de,#6000
+ld bc,#2000
+ldir
+UPPER_ROM 2
+ld hl,#c000
+ld de,#8000
+ld bc,#4000
+ldir
+UPPER_ROM 1
+ld hl,#c000
+ld de,#c000
+ld bc,#4000
+ldir
+RMR 1,0,0
+
+ret
+
+reset_cpc
 
 ; preset PPI
 ld bc,#F782 : out (c),c
@@ -58,7 +80,7 @@ ld bc,#BC06 : out (c),c : ld bc,#BD00+25 : out (c),c
 ld bc,#BC07 : out (c),c : ld bc,#BD00+30 : out (c),c
 ld bc,#BC08 : out (c),c : ld bc,#BD00+00 : out (c),c
 ld bc,#BC09 : out (c),c : ld bc,#BD00+7  : out (c),c
-ld bc,#BC0C : out (c),c : ld bc,#BD00+#30 : out (c),c
+ld bc,#BC0C : out (c),c : ld bc,#BD00    : out (c),c
 ld bc,#BC0D : out (c),c : ld bc,#BD00    : out (c),c
 
 ; unlock asic
@@ -93,9 +115,11 @@ asic_unlock_sequence defb #ff,#00,#ff,#77,#b3,#51,#a8,#d4,#62,#39,#9c,#46,#2b,#1
 zx_palette defb #00,#00,#07,#00,#70,#00,#77,#00,#00,#07,#07,#07,#70,#07,#77,#07
 defb #55,#55,#0f,#00,#f0,#00,#ff,#00,#00,#0f,#0f,#0f,#f0,#0f,#ff,#0f
 
+include "code/variables.asm"
+
 BANK 1
 
-STARTBLOCK EQU $6D42
+STARTBLOCK EQU $6000
 
 INIT_LIVES EQU 5
 ADDITIONAL_TIME EQU $20
