@@ -21,24 +21,26 @@ loop_main:
 	jr z,loop_main
 
 check_menu_start:
+/* TEMP Remove Key Scans
 	ld a,KEYS_54321
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $01 ; key 1 (start game)
 	jr nz,check_menu_redefine
-
+*/
 	call play_until_gameover
 	jp GAME_START
 
 check_menu_redefine:
+/*
 	ld a,KEYS_54321
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $02 ; key 2 (redefine keys)
 	jr nz,menu_keys
-
+*/
 	call redefine_keys
 	jp GAME_START
 

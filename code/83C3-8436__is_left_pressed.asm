@@ -12,6 +12,7 @@
 ; Out: player moved left; KEY_PRESSED=$FF if key was held
 ; Note: OUT ($FF)/AND opcodes are self-modified (SMC)
 is_left_pressed:
+/*
 	ld a,KEYS_YUIOP
 	out ($FF),a ; !!! SMC
 
@@ -19,7 +20,7 @@ is_left_pressed:
 .key_mask:
 	and $02 ; !!! SMC  key O
 	ret nz
-
+*/
 	ld hl,PLAYER_SPRITE
 	ld (hl),$04
 

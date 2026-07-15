@@ -8,8 +8,9 @@ play_land_sfx:
 	di
 	ld hl,$010A
 	xor a
+/*
 	out (BORDER),a
-
+*/
 .l0:
 	ld bc,$0001
 	ld d,$01
@@ -31,7 +32,9 @@ play_land_sfx:
 	jr nz,.l4
 
 	ld a,$18
+/*
 	out (BORDER),a
+*/
 	jr .l5
 
 .l4:
@@ -49,7 +52,9 @@ play_land_sfx:
 	jr nz,.l7
 
 	xor a
+/*
 	out (BORDER),a
+*/
 	jr .l1
 
 .l7:

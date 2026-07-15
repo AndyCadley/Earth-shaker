@@ -4,7 +4,8 @@ BANK 0
 
 
 macro RMR lower_rom_enable, upper_rom_enable, mode
-    ld bc, #7f00 | (8 * {lower_rom_enable}) | (4 * {upper_rom_enable}) | {mode}
+    ld bc, #7f00 | (4 * (1^{lower_rom_enable})) | (8 * (1^{upper_rom_enable})) | {mode}
+    out (c),c
 mend
 
 macro RMR2 asic_enable, lower_rom_number, bank_number
@@ -21,7 +22,7 @@ di
 
 ; set up interrupt mode
 im 1
-ld sp,#C000
+ld sp,#6000
 
 init_sequence
 

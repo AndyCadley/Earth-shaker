@@ -10,6 +10,7 @@
 ; In:  PLAYER_COORDS, UNPACKED_LEVEL, EXIT_FLASH
 ; Out: player moved up; KEY_PRESSED=$FF if key was held
 is_up_pressed:
+/*
 	ld a,KEYS_TREWQ
 	out ($FF),a
 
@@ -17,7 +18,7 @@ is_up_pressed:
 .key_mask:
 	and $01 ; key Q
 	ret nz
-
+*/
 	ld hl,KEY_PRESSED
 	ld (hl),$FF
 	ld hl,(PLAYER_COORDS)

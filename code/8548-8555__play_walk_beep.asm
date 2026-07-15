@@ -9,8 +9,9 @@ play_walk_beep:
 	ld hl,$00FF ; rst $38	maskable interrupt
 	ld a,(hl)
 	and $18 ; 0001 1000  mic and beeper
+/*
 	out (BORDER),a
-
+*/
 	dec hl
 
 	ld a,h

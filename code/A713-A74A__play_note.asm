@@ -32,7 +32,9 @@ play_note:
 
 	ld e,a
 	ld a,$18
+/*
 	out (BORDER),a
+*/
 	jr .lo_phase
 
 .hi_next:
@@ -56,7 +58,9 @@ play_note:
 
 	ld e,a
 	xor a
+/*
 	out (BORDER),a
+*/
 	jr .hi_phase
 
 .lo_next:

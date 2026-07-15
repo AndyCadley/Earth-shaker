@@ -6,6 +6,7 @@
 ; with a dig sound; a heavier object (>=$06) is pushed down.
 ; In:  PLAYER_COORDS
 is_2down_pressed:
+/*
 	ld a,KEYS_GFDSA
 	out ($FF),a
 
@@ -13,7 +14,7 @@ is_2down_pressed:
 .key_mask:
 	and $01 ; key A
 	ret nz
-
+*/
 	ld hl,(PLAYER_COORDS)
 	ld de,$023A
 	sbc hl,de

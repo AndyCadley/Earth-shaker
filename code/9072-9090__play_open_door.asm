@@ -15,16 +15,18 @@ play_open_door:
 
 .inner:
 	xor a
+/*
 	out (BORDER),a
-
+*/
 	ld e,c
 .wait_off:
 	dec e
 	jr nz,.wait_off
 
 	ld a,$18
+/*
 	out (BORDER),a
-
+*/
 	ld e,l
 .wait_on:
 	dec e

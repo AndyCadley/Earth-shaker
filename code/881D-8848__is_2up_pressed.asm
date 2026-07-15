@@ -6,6 +6,7 @@
 ; with a dig sound; a heavier object (>=$06) is pushed up.
 ; In:  PLAYER_COORDS, UNPACKED_LEVEL
 is_2up_pressed:
+/*
 	ld a,KEYS_TREWQ
 	out ($FF),a
 
@@ -13,7 +14,7 @@ is_2up_pressed:
 .key_mask:
 	and $01 ; key Q
 	ret nz
-
+*/
 	ld hl,(PLAYER_COORDS)
 	ld de,$001E
 	sbc hl,de

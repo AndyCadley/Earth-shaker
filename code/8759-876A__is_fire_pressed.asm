@@ -5,6 +5,7 @@
 ; direction handler check_pressed_dir.
 ; Note: key row/mask are self-modifying (redefinable controls).
 is_fire_pressed:
+/*
 	ld a,KEYS_BNMss ; !!! SMC
 	out ($FF),a
 
@@ -12,7 +13,7 @@ is_fire_pressed:
 .key_mask:
 	and $04 ; !!! SMC  key M
 	jr z,.pressed
-
+*/
 	call check_movement
 
 	ret

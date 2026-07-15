@@ -21,7 +21,9 @@ password_accepted_fx:
 	jr nz,.tone_next
 
 	xor $18
+	/*
 	out (BORDER),a
+	*/
 	ld e,d
 
 .tone_next:

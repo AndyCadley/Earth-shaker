@@ -8,13 +8,14 @@
 ; Out: level map shown once per press; play field redrawn
 ; Note: INFINITE_MAPS build lets the map be shown repeatedly
 check_map_show:
+/*
 	ld a,KEYS_GFDSA
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $08 ; key F (show map)
 	jr nz,no_map
-
+*/
 	ld a,(MAP_IS_SHOWN)
 	cp $FF
 	jr z,no_map

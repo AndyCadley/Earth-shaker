@@ -8,6 +8,7 @@
 ; In:  PLAYER_COORDS
 ; Note: key mask is self-modifying (redefinable controls).
 is_2left_pressed:
+/*
 	ld a,KEYS_YUIOP ; !!! SMC
 	out ($FF),a
 
@@ -15,7 +16,7 @@ is_2left_pressed:
 .key_mask:
 	and $02 ; !!! SMC   key O
 	ret nz
-
+*/
 	ld hl,(PLAYER_COORDS)
 	ld b,$15
 	ld de,$001E

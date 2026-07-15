@@ -15,16 +15,18 @@ play_failed_beep:
 
 .pulse:
 	xor a
+/*
 	out (BORDER),a
-
+*/
 	ld e,c
 .wait_low:
 	dec e
 	jr nz,.wait_low
 
 	ld a,$18
+/*
 	out (BORDER),a
-
+*/
 	ld a,l
 	and $7F
 	ld e,a

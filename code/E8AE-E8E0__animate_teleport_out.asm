@@ -22,7 +22,9 @@ animate_teleport_out:
 	jr nz,.osc_b
 
 	xor $18
+/*
 	out (BORDER),a
+*/
 	ld e,l
 
 .osc_b:
@@ -30,7 +32,9 @@ animate_teleport_out:
 	jr nz,.warble_next
 
 	xor $18
+/*
 	out (BORDER),a
+*/
 	ld d,h
 
 .warble_next:

@@ -10,14 +10,14 @@
 ; Note: OUT ($FF) selects the keyboard half-row
 check_level_quit:
 	call animate_level_tiles
-
+/*
 	ld a,KEYS_GFDSA
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $10 ; key G (level quit)
 	ret nz
-
+*/
 	pop hl
 	pop hl
 	pop hl

@@ -53,6 +53,7 @@ muz_player:
 	pop hl
 
 .check_keys:
+/*
 	ld a,KEYS_54321
 	out ($FF),a
 
@@ -61,7 +62,7 @@ muz_player:
 
 	cp $1F
 	jr nz,.done
-
+*/
 	ld a,(hl)
 	cp $FF
 	jr nz,.play_note
@@ -109,11 +110,13 @@ muz_player:
 	jr nz,.skip_ch1
 
 	xor a
+/*
 	out (BORDER),a
-
+*/
 	ld a,$10
+/*
 	out (BORDER),a
-
+*/
 	push ix
 	pop de
 .skip_ch1:
@@ -123,11 +126,13 @@ muz_player:
 	jr nz,.skip_ch2
 
 	ld a,$10
+/*
 	out (BORDER),a
-
+*/
 	xor a
+/*
 	out (BORDER),a
-
+*/
 	push iy
 	pop bc
 

@@ -10,6 +10,7 @@ scroller:
 	ld hl,SCROLLER_START
 
 .loop:
+/*
 	ld a,$F7
 	out ($FF),a
 
@@ -17,7 +18,7 @@ scroller:
 	and $1F
 	cp $1F
 	ret nz
-
+*/
 	push hl
 	ld b,8
 

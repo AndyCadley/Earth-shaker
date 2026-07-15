@@ -1,3 +1,4 @@
+/*
 ; 000FUDLR Kempston joystick
 ;     8421 
 
@@ -400,3 +401,9 @@ restore_joystick:
 	ldir
 
 	ret
+*/
+
+; placeholders
+restore_keys:
+restore_joystick:
+ret

@@ -18,7 +18,9 @@ beep_delay:
 	dec e
 	jr nz,beep_delay
 
+/*
 	out (BORDER),a
+*/
 	xor $18
 	dec d
 	jr nz,loop_keybeep

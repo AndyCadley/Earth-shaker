@@ -12,6 +12,7 @@ scan_keyboard:
 	ld hl,KEYBOARD
 
 loop_scankey:
+/*
 	ld a,(hl)
 	out ($FF),a
 
@@ -24,5 +25,5 @@ loop_scankey:
 	inc hl
 	inc hl
 	djnz loop_scankey
-
+*/
 	jr scan_keyboard

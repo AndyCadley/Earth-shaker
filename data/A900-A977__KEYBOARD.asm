@@ -1,4 +1,5 @@
 KEYBOARD:
+/*
 ;     port key bit
 	DB KEYS_VCXZc,%00010000,"V"
 	DB KEYS_VCXZc,%00001000,"C"
@@ -47,3 +48,4 @@ KEYBOARD:
 	DB KEYS_BNMss,%00000100,"M"
 	DB KEYS_BNMss,%00000010,"s" ; symbol shift
 	DB KEYS_BNMss,%00000001," "
+*/

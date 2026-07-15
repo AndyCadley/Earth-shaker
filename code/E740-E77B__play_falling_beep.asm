@@ -11,7 +11,9 @@ play_falling_beep:
 	ld hl,$0140
 
 	xor a
+/*
 	out (BORDER),a
+*/
 .loop:
 	ld bc,$1001
 pitch_smc:
@@ -32,7 +34,9 @@ pitch_smc:
 	jr nz,.hi_count
 
 	ld a,$18
+/*
 	out (BORDER),a
+*/
 	jr .lo_start
 
 .hi_count:
@@ -48,7 +52,9 @@ pitch_smc:
 	jr nz,.lo_count
 
 	xor a
+/*
 	out (BORDER),a
+*/
 	jr .sample
 
 .lo_count:

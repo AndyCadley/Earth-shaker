@@ -9,6 +9,7 @@
 ; Out: SMC key masks patched throughout the movement handlers
 ; Note: overwrites operands at is_left_pressed.key_mask/8771/is_*_pressed etc.
 redefine_keys:
+/*
 	call fade_and_restore_keys
 
 	ld b,$06
@@ -160,5 +161,5 @@ redefine_keys:
 	NOP_6
 
 	call fade_attributes
-
+*/
 	ret

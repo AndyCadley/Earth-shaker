@@ -6,13 +6,14 @@
 ; Out: PLAYER_ALIVE = $FF when quit is triggered.
 ; Note: DI during the drain loop, EI on exit.
 check_quit_screen:
+/*
 	ld a,KEYS_HJKLe
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $10 ; key H (quit screen)
 	ret nz
-
+*/
 	di
 loop_quit_screen:
 	call decrease_timeline

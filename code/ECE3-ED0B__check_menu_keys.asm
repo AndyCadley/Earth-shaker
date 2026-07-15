@@ -7,13 +7,14 @@
 ; Out: keyboard control installed; jumps to GAME_START
 ; Note: falls through to check_menu_joy when 3 not pressed
 check_menu_keys:
+/* TEMP Remove Key Scans
 	ld a,KEYS_54321
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $04 ; key 3 (keyboard control)
 	jr nz,check_menu_joy
-
+*/
 	call play_selected
 	call restore_keys
 
@@ -28,13 +29,14 @@ check_menu_keys:
 ; Out: joystick control installed; jumps to GAME_START
 ; Note: falls through to check_quit when 4 not pressed
 check_menu_joy:
+/* TEMP Remove Key Scans
 	ld a,KEYS_54321
 	out ($FF),a
 
 	in a,(PORT_KEY)
 	and $08 ; key 4 (joystick control)
 	jr nz,check_quit
-
+*/
 	call play_selected
 	call restore_joystick
 
