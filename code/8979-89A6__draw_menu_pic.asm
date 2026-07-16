@@ -6,6 +6,7 @@
 ; the third of the screen until the row address reaches $48xx.
 ; Out: menu bitmap drawn to the screen
 draw_menu_pic:
+/*
 	ld c,0
 
 .block_loop:
@@ -50,5 +51,5 @@ draw_menu_pic:
 	ld a,$40
 	cp c
 	jr nz,.block_loop
-
+*/
 	ret

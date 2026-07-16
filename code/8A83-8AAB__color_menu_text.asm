@@ -5,6 +5,7 @@
 ; values for each line.
 ; Out: menu attribute cells recoloured
 color_menu_text:
+/*
 	ld a,$44
 	ld d,$12
 	ld bc,$0B04
@@ -24,5 +25,5 @@ color_menu_text:
 	ld d,$16
 	ld bc,$1304
 	call colorize_string
-
+*/
 	ret

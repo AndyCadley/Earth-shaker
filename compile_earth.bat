@@ -8,5 +8,5 @@ set BASE=.
 
 cls
 
-%ASM% earth_shaker_cpc.asm -s -o recompile\earthshaker
+%ASM% earth_shaker_cpc.asm -sw -o recompile\earthshaker
 

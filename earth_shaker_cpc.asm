@@ -2,9 +2,11 @@ BUILDCPR
 
 BANK 0
 
+ROM_ENABLE EQU 0
+ROM_DISABLE EQU 1
 
 macro RMR lower_rom_enable, upper_rom_enable, mode
-    ld bc, #7f00 | (4 * (1^{lower_rom_enable})) | (8 * (1^{upper_rom_enable})) | {mode}
+    ld bc, #7f80 | (%100 * {lower_rom_enable}) | (%1000 * {upper_rom_enable}) | {mode}
     out (c),c
 mend
 
@@ -29,6 +31,7 @@ init_sequence
 call reset_cpc
 call copy_from_ROM
 
+RMR ROM_ENABLE,ROM_DISABLE,2
 jp GAME_START
 
 ALIGN #38
@@ -37,9 +40,22 @@ interrupt_handler
 ei
 ret
 
+testcode
+    call clear_screen
+	ld hl,str_startgame ; "1 ..... START GAME"
+	ld d,$12
+	ld bc,$1700
+	call print_string
+.loop
+    call scroller
+    jp .loop
+
+BEEPER
+ret
+
 copy_from_ROM
 
-RMR 1,1,0
+RMR ROM_ENABLE,ROM_ENABLE,0
 UPPER_ROM 1
 ld hl,#c000
 ld de,#6000
@@ -50,12 +66,12 @@ ld hl,#c000
 ld de,#8000
 ld bc,#4000
 ldir
-UPPER_ROM 1
+UPPER_ROM 3
 ld hl,#c000
 ld de,#c000
 ld bc,#4000
 ldir
-RMR 1,0,0
+RMR ROM_ENABLE,ROM_DISABLE,0
 
 ret
 
@@ -68,7 +84,7 @@ ld b,#F6 : out (c),0
 
 ; Lower ROM Enabled, Upper ROM Disabled, Mode 0
 ;ld bc,#7f80 | %1000 | 0 : out (c),c
-RMR 1,0,0
+RMR ROM_ENABLE,ROM_DISABLE,0
 
 ; setup a screen (not the one when prompt Basic on CPC...)
 ld bc,#BC00 : out (c),c : ld bc,#BD00+63 : out (c),c
@@ -111,9 +127,23 @@ RMR2 0,0,0
 
 ret
 
+clear_screen
+ld hl,SCREEN
+ld bc,SCREEN_LEN
+ld d,0
+.loop
+ld (hl),d
+inc hl
+dec bc
+ld a,b
+or c
+jp nz, .loop
+
+ret
+
 
 asic_unlock_sequence defb #ff,#00,#ff,#77,#b3,#51,#a8,#d4,#62,#39,#9c,#46,#2b,#15,#8a,#cd,#ee
-zx_palette defb #00,#00,#07,#00,#70,#00,#77,#00,#00,#07,#07,#07,#70,#07,#77,#07
+zx_palette defb #00,#00,#ff,#ff,#70,#00,#77,#00,#00,#07,#07,#07,#70,#07,#77,#07
 defb #55,#55,#0f,#00,#f0,#00,#ff,#00,#00,#0f,#0f,#0f,#f0,#0f,#ff,#0f
 
 include "code/variables.asm"
